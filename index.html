@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html data-page-node-id="mLyYbZXpuphzucjBXfwr25" lang="zh-CN">
-<head data-page-node-id="PICS57aKHF2O7pDqTr8eyU">
-<script data-page-node-id="iQaWY9dKof4YK9nkrJsVdk" src="/page/page_comm/inject.js"></script>
-<meta data-page-node-id="s7jX43OHsSNLUDlF62q8W0" charset="utf-8">
-<meta data-page-node-id="uCAzyehnycwpvRufBAOYTF" content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport">
-<meta data-page-node-id="2A7wutQZ8K3rGOQqg0Rqao" content="#103A5E" name="theme-color">
-<meta data-page-node-id="hWBHzMS44T7pM4xPZ0MwBb" content="yes" name="apple-mobile-web-app-capable">
-<meta data-page-node-id="mKvWGPmHwkmsXqZsmvd9lf" content="扫码记录本" name="apple-mobile-web-app-title">
-<title data-page-node-id="3wesYR726uTMaHyHjAGZfH" data-pnid-children="F8t4Bqi7lBGKe4E4pGtfaX">扫码记录本</title>
-<style data-page-node-id="Dshu7oQ9a0T0v8flYmiTMG" data-pnid-children="ZtDhA0ikdRMlwyFJWdZh4P">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#103A5E" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="扫码记录本" />
+<title>扫码记录本</title>
+<style>
 :root{
   --main:#103A5E; --sub:#1D6FA5; --accent:#D9822B; --text:#2B333B;
   --muted:#7A868F; --line:#E6EBEF; --bg:#F2F5F7; --card:#FFFFFF; --danger:#C0392B;
@@ -431,265 +430,266 @@ textarea{resize:vertical;line-height:1.55}
 }
 </style>
 </head>
-<body data-page-node-id="IKukEw9z0lpdhuvhWrOReN">
+<body>
 
-<header data-page-node-id="QxgASIG7LeEkLT8IURrewj" class="topbar">
-  <button data-page-node-id="5vtAa1FGfVuj5TccjQLKSo" aria-label="返回" class="back hidden" id="btnBack"><!--pnid:QlvsaYWASpwqhuyvK2j1OU-->‹</button>
-  <div data-page-node-id="3yt7XclePqWLt9siAy0nKh" class="tbtext">
-    <h1 data-page-node-id="3u7ybeN40rrcSiZSdAkwnS" id="tbTitle"><!--pnid:vUjMihHuOBoDLAxmvmSF7p-->扫码记录本</h1>
-    <p data-page-node-id="MnylTshF4b5QJJkSkodUGk" id="tbSub"><!--pnid:cHzY4JWjdp55hwKGYKNvdw-->扫一下，把记录存进去</p>
+<header class="topbar">
+  <button class="back hidden" id="btnBack" aria-label="返回">‹</button>
+  <div class="tbtext">
+    <h1 id="tbTitle">扫码记录本</h1>
+    <p id="tbSub">扫一下，把记录存进去</p>
   </div>
-  <button data-page-node-id="dwCwaNjfe45cQHYBS2Y5XF" class="sync" id="btnSync" title="点一下立即同步">
-    <span data-page-node-id="o5wzswjcEHsTQA2dQapRXZ" class="dot"></span><span data-page-node-id="zom1gtSjmHyWGnXvbjSE93" id="syncTxt"><!--pnid:cGY5mAaDw5hVW7d5nCJXuc-->连接中</span>
+  <button class="sync" id="btnSync" title="点一下立即同步">
+    <span class="dot"></span><span id="syncTxt">连接中</span>
   </button>
 </header>
 
-<main data-page-node-id="V1KY8rh788YLEhDowRlEli">
+<main>
 
-  <!--pnid:eacgK7FRIH2gqECLL1SPgp--><!-- ========== 扫码 ========== -->
-  <section data-page-node-id="EJ9J0c1h1fSw1QKsj0x4u6" class="view active" id="v-scan">
-    <div data-page-node-id="UCNbXXWSm9LgTcIzg4vlbu" class="pending" id="pendingBar">
-      <span data-page-node-id="BJ6XvxrilctpnRQK5pnTZw" id="pendingTxt"><!--pnid:OW1q90mHpF6hVBKzhU7HRm-->有记录还没传上去</span>
-      <button data-page-node-id="GeImFGLYIjmsjHxuOIQqF8" class="pb" id="btnPendingRetry"><!--pnid:3MFAE7tpNnqN14vNwmeUhX-->立即补传</button>
+  <!-- ========== 扫码 ========== -->
+  <section class="view active" id="v-scan">
+    <div class="pending" id="pendingBar">
+      <span id="pendingTxt">有记录还没传上去</span>
+      <button class="pb" id="btnPendingRetry">立即补传</button>
     </div>
-    <div data-page-node-id="inbWRrfPSYTw9o1H5tx0PY" class="card">
-      <div data-page-node-id="LAvagyAGeFuTkktblYlfWH" class="scanbox">
-        <div data-page-node-id="FK29oKfeHTQ6qWPQYvpWn1" id="reader"></div>
-        <div data-page-node-id="1yVQUmjdxiS8TocNxojxt7" class="placeholder" id="readerPh">
-          <div data-page-node-id="t53u2FeP0Lbo03ATCHx4JK" class="ico"><!--pnid:ZkigFtEww8h7AsyqiPbMEX-->▣</div>
-          <div data-page-node-id="r5L2cvtx8e9um8uTmE1K2q"><!--pnid:8rOxq6ugwF99yqRu4NwAre-->摄像头未启动<br data-page-node-id="oEWiQicMl0QElGxD5ARmuK"><!--pnid:Httjmc8BCCy4jXX9e7Q2dM-->点击下方按钮开始扫码</div>
+    <div class="card">
+      <div class="scanbox">
+        <div id="reader"></div>
+        <div class="placeholder" id="readerPh">
+          <div class="ico">▣</div>
+          <div>摄像头未启动<br />点击下方按钮开始扫码</div>
         </div>
       </div>
-      <button data-page-node-id="UIjYLZiPSxBf4bqCOQGziF" class="btn primary" id="btnStart"><!--pnid:HqxNp2sSihQSC4jT7HkZ96-->启动摄像头扫码</button>
-      <button data-page-node-id="JJWmQwUcd9KJHu07KdbH3y" class="btn ghost" id="btnStop" style="display:none"><!--pnid:e7PfrmjGWhLIEuTWJEZqeh-->停止摄像头</button>
-      <button data-page-node-id="0DsvKmgJn1HNTwPhKvrGMo" class="btn accent" id="btnPick"><!--pnid:MXOyfBUwoy1b5XKknY41jG-->拍照 / 相册识别</button>
-      <button data-page-node-id="X2c9503uL8I6okrNCAAzMY" class="btn ghost" id="btnManual"><!--pnid:4Axc2GNoITLPg57gdTq0gE-->手动输入编号</button>
-      <div data-page-node-id="WvHjCOODoIORD8yo1IdVBV" class="manualbar" id="manualBar">
-        <input data-page-node-id="OO8GczVfy5gR9BgqatCKeY" id="manualInput" placeholder="扫到的整段内容也行，粘进来打开" type="text">
-        <button data-page-node-id="9jScoky8NqoHuOFtzNpxxS" class="btn primary sm" id="btnManualGo" style="margin-top:0"><!--pnid:beUrpDwnZdhYpkhoR7OurY-->打开</button>
+      <button class="btn primary" id="btnStart">启动摄像头扫码</button>
+      <button class="btn ghost" id="btnStop" style="display:none">停止摄像头</button>
+      <button class="btn accent" id="btnPick">拍照 / 相册识别</button>
+      <button class="btn ghost" id="btnManual">手动输入编号</button>
+      <div class="manualbar" id="manualBar">
+        <input type="text" id="manualInput" placeholder="扫到的整段内容也行，粘进来打开" />
+        <button class="btn primary sm" id="btnManualGo" style="margin-top:0">打开</button>
       </div>
-      <div data-page-node-id="83STFLjBPBYBX3XU5dTCzB" class="wedgebar" id="wedgeBar"></div>
-      <p data-page-node-id="DLIumP3KpzpLXxMurxdwYt" class="hint" id="scanHint"><!--pnid:TkWkHC7Uihj6hJr6jkRzuL-->
-        同一个标签：第一次扫是「新建记录」，之后每次扫都是「查看 + 追加」。<br data-page-node-id="4ZEclNDJQgWQJ6rcn7ur65"><!--pnid:wXL9B4JP7sRPTpQZ4nuGvX-->
-        工业手机按<b data-page-node-id="HYojeDbuoRXzsCblPKM8Bk"><!--pnid:pCQTppVvp21zIla8vwlsy9-->手柄侧键</b><!--pnid:RZGcBx12kA0hm65fh9ZkoN-->就能扫，不用点按钮；扫完部品/车型、下线日期时间、班次、颜色、治具号会自动从标签带入。<br data-page-node-id="jN42pNG6IPjACrQyABKM1D"><!--pnid:krABYWVhtae8sPiuPxkfVY-->
-        对不上焦时<b data-page-node-id="TFLm7khbaXssVnKO2nIWvu"><!--pnid:BK8oCgYkJoW7zb3eYV46bS-->轻点取景画面</b><!--pnid:d2RlvxwusOgXF424G0kST8-->会重新对一次焦；离码 <b data-page-node-id="ohTeKhe4IMSNS9832hsvQG"><!--pnid:QiwBLdrxF6Rp9ROYbpDZwg-->10~20cm</b><!--pnid:7o04MfF3b4rikJrXS3Uq2x--> 最清楚，别贴太死。
+      <div class="wedgebar" id="wedgeBar"></div>
+      <p class="hint" id="scanHint">
+        同一个标签：第一次扫是「新建记录」，之后每次扫都是「查看 + 追加」。<br>
+        工业手机按<b>手柄侧键</b>就能扫，不用点按钮；扫完部品/车型、下线日期时间、班次、颜色、治具号会自动从标签带入。<br>
+        对不上焦时<b>轻点取景画面</b>会重新对一次焦；离码 <b>10~20cm</b> 最清楚，别贴太死。
       </p>
     </div>
-    <input data-page-node-id="jurc7UDFpbn8FSOXgHLBHH" accept="image/*" class="hidden" id="fileInput" type="file">
-    <!--pnid:wtNUUJoEE3QBxNpTBXPiNP--><!-- 隐形接收框：部分安卓 WebView 在页面没有焦点元素时会把物理按键丢掉，
+    <input type="file" accept="image/*" id="fileInput" class="hidden" />
+    <!-- 隐形接收框：部分安卓 WebView 在页面没有焦点元素时会把物理按键丢掉，
          聚焦一个 inputmode=none 的 1px 输入框既能把字符接住，又不会弹软键盘。 -->
-    <input data-page-node-id="v9KI3OYAuhW9Bz0fJioQ0I" autocapitalize="off" autocomplete="off" id="wkSink" inputmode="none" spellcheck="false" style="position:fixed; left:-40px; bottom:0; width:1px; height:1px; opacity:0; border:0; padding:0">
-    <div data-page-node-id="PphRjsc20vShFwqgmeTsZM" id="fileHolder" style="position:absolute; left:-9999px; top:0; width:1px; height:1px"></div>
+    <input id="wkSink" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false"
+           style="position:fixed;left:-40px;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0" />
+    <div id="fileHolder" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></div>
   </section>
 
-  <!--pnid:7t5gPNIQcHxsPFpEK5C2nB--><!-- ========== 详情 ========== -->
-  <section data-page-node-id="29lNbI0hGFANAuSJBQJpxM" class="view" id="v-detail"></section>
+  <!-- ========== 详情 ========== -->
+  <section class="view" id="v-detail"></section>
 
-  <!--pnid:x12H8DNv1FvlCcqhMV4sxm--><!-- ========== 设置：现场码适配 ========== -->
-  <section data-page-node-id="nCYtxcYVYf8ZwEdqryYiuc" class="view" id="v-set">
+  <!-- ========== 设置：现场码适配 ========== -->
+  <section class="view" id="v-set">
 
-    <div data-page-node-id="dOf3QTnM2et4yKTRAXntdk" class="card">
-      <div data-page-node-id="mRb4NKlXSrEaxZhQ5PxeoU" class="ctitle"><!--pnid:yCqRBlzear1Cu2ej39JULk-->① 扫码键（工业手机）</div>
-      <div data-page-node-id="cvpuXYTWG8YhMP6svWTz9z" class="wedgebar" id="wedgeBar2">
-        <span data-page-node-id="jEbxWobnbJSE2ZXr60ZLrP" class="dot"></span>
-        <span data-page-node-id="6xFb3KLbul3gR6ipXKns2e" id="wedgeTxt"><!--pnid:8qn5a4DGaFv0G7qMRcwQVR-->正在检测…</span>
+    <div class="card">
+      <div class="ctitle">① 扫码键（工业手机）</div>
+      <div class="wedgebar" id="wedgeBar2">
+        <span class="dot"></span>
+        <span id="wedgeTxt">正在检测…</span>
       </div>
-      <button data-page-node-id="gytvF67A1zQ5JVcTUcp0y6" class="btn ghost sm" id="btnWedgeToggle"><!--pnid:wEVKuKuXxbwCgV5gBMlJoF-->关闭扫码键监听</button>
-      <button data-page-node-id="GI9fb3GYKHePypgmvSqfX9" class="btn accent sm" id="btnWkSelfTest" style="margin-left:6px"><!--pnid:xuSCzrnHYWvnHCx55tJAAH-->扫码键自检</button>
-      <div data-page-node-id="OEqfV5XjXbAxqj5kUsyfvs" id="wkSelfTestOut" style="display:none; margin-top:10px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:#FBFCFD; font-size:12.5px; line-height:1.75"></div>
-      <p data-page-node-id="luiqYRsoweJvhjsQdatEcZ" class="hint" style="text-align:left"><!--pnid:RHL55BIs4zz9UwlOlUmaJ0-->
-        手机自带扫描头，把「扫描设置 → 输出方式」设成 <b data-page-node-id="pO66eQj2OAprPMSOgFrtS1"><!--pnid:soPXGN4mD4NO4nBps6Ucf8-->键盘输入 / 模拟输入</b><!--pnid:1INJ0VkAftAf4UtMXCQBYQ-->
+      <button class="btn ghost sm" id="btnWedgeToggle">关闭扫码键监听</button>
+      <button class="btn accent sm" id="btnWkSelfTest" style="margin-left:6px">扫码键自检</button>
+      <div id="wkSelfTestOut" style="display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#FBFCFD;font-size:12.5px;line-height:1.75"></div>
+      <p class="hint" style="text-align:left">
+        手机自带扫描头，把「扫描设置 → 输出方式」设成 <b>键盘输入 / 模拟输入</b>
         （有「追加回车」也一起打开），网页就能直接接住扫到的内容 ——
-        <b data-page-node-id="nU7ki8pXJrFnv1vVcTUxtW"><!--pnid:WFU1G3hwNdYNaLYOVlQk1t-->不用装 App，也不用找设备厂家做接口对接</b><!--pnid:S0Co2AGEqBbaK1nRNkvexN-->。<br data-page-node-id="QOHSp8GwPI9aK7JYHy0hez"><!--pnid:PQ8F9nth6nxa9aCkOdY0je-->
+        <b>不用装 App，也不用找设备厂家做接口对接</b>。<br>
         如果那台设备只能选「广播模式」，浏览器收不到广播，必须改回键盘模式。
       </p>
     </div>
 
-    <div data-page-node-id="eS7fLT8WZFf71bcGiuoN8Y" class="card">
-      <div data-page-node-id="gByDT2LSqvUODaO5hxIyFp" class="ctitle"><!--pnid:WsKWt0nVEIl3iqQmti7fTy-->② 拿一张现场标签试一次</div>
-      <p data-page-node-id="3Tz8MtNplwvHg7CBecoSow" class="hint" style="text-align:left; margin-top:2px"><!--pnid:jLWiti8tmPwuI29HdbiS8O-->
-        车间的二维码是现成的，网页不生成码，只负责<b data-page-node-id="RnHNe6VYixCGuIKJG106g5"><!--pnid:9zYsRV8kHfAG7hr9fTWyti-->从扫到的内容里取出件号</b><!--pnid:xbPvYRSsOs6PCnMvJspFNH-->。
+    <div class="card">
+      <div class="ctitle">② 拿一张现场标签试一次</div>
+      <p class="hint" style="text-align:left;margin-top:2px">
+        车间的二维码是现成的，网页不生成码，只负责<b>从扫到的内容里取出件号</b>。
         不同的打印机、不同的系统，码里的内容格式都不一样，所以第一次必须先验证。
-        这一步<b data-page-node-id="i3ZQ2PR43olubPgJTrRoky"><!--pnid:oHsB3MD4EaFdCA4OWStcPT-->只测试、不存档</b><!--pnid:pxU8qbAtmiSiR92iUCb4wa-->，扫多少张都不会往库里写东西。
+        这一步<b>只测试、不存档</b>，扫多少张都不会往库里写东西。
       </p>
-      <button data-page-node-id="L7QknzErNG5tcigv32fnbN" class="btn primary" id="btnDiagCam"><!--pnid:D5Q6szVreXT3qDkX6htPk9-->扫一张现场标签（测试）</button>
-      <button data-page-node-id="TpTjV7kGrjXC8uk7CtRBvc" class="btn accent" id="btnDiagPick"><!--pnid:Ze3rz7fu13EQWaDXs3Ugjz-->用相册里的照片测试</button>
-      <button data-page-node-id="IaUJ2B4fjAu8bqVWtzNDov" class="btn ghost" id="btnDiagPaste"><!--pnid:SLdzfexIsJXQbc67jVExEh-->手动粘贴扫到的内容</button>
-      <div data-page-node-id="7sp1nTHmdEzOOerwNrgIHN" class="manualbar" id="diagPasteBar">
-        <input data-page-node-id="RKjfYlU3vOW763o76TMQTI" autocomplete="off" id="diagPasteInput" placeholder="把扫码得到的整段内容粘到这里" type="text">
-        <button data-page-node-id="UmVwItrwQSqS3xAd7xraDf" class="btn primary sm" id="btnDiagPasteGo" style="margin-top:0"><!--pnid:DYcZPVVvk6PvRQvHUnvfHc-->测试</button>
+      <button class="btn primary" id="btnDiagCam">扫一张现场标签（测试）</button>
+      <button class="btn accent" id="btnDiagPick">用相册里的照片测试</button>
+      <button class="btn ghost" id="btnDiagPaste">手动粘贴扫到的内容</button>
+      <div class="manualbar" id="diagPasteBar">
+        <input type="text" id="diagPasteInput" placeholder="把扫码得到的整段内容粘到这里" autocomplete="off" />
+        <button class="btn primary sm" id="btnDiagPasteGo" style="margin-top:0">测试</button>
       </div>
-      <div data-page-node-id="xnw1391eeaTqnDBumRMbKS" id="diagOut"></div>
-      <input data-page-node-id="BWdfL1cMEXapLlcBcVeZuY" accept="image/*" class="hidden" id="diagFile" type="file">
-      <div data-page-node-id="0Fs3G4Y6MnypQkKJIbj9Sv" id="diagHolder" style="position:absolute; left:-9999px; top:0; width:1px; height:1px"></div>
+      <div id="diagOut"></div>
+      <input type="file" accept="image/*" id="diagFile" class="hidden" />
+      <div id="diagHolder" style="position:absolute;left:-9999px;top:0;width:1px;height:1px"></div>
     </div>
 
-    <div data-page-node-id="k6USLKTmO70Kt7R3ExVtNZ" class="card">
-      <div data-page-node-id="9xQuyBXEdoSBkG8oT2DLoj" class="ctitle"><!--pnid:FKYGMpSGOs5tRxhjiVpxzV-->③ 件号怎么拼</div>
-      <p data-page-node-id="6YTe8PUI62pzY2Y3fNH43F" class="hint" style="text-align:left; margin-top:2px"><!--pnid:Cwn2Wdm0Pi1ucQRjrOI4ha-->
-        一张标签 = 一件部品。本线在制品不只有保险杠，还有<b data-page-node-id="izpojsbRiwwUVh6lW0L2Ue"><!--pnid:XM4bWYzmumfBCxuG0y3Qkm-->裙边、下盖、饰条</b><!--pnid:2T8UD2irNYZQfRcPqUAHmy-->。
-        <b data-page-node-id="DW1g0aiop3VLlXSkUHbM8Q"><!--pnid:1de4TcY9cRnM5JDxVxtYo2-->件号</b><!--pnid:oxzxIJKbN1BTiBXwgmB0QK-->是数据库里认这个件的唯一名字，由标签里的几段数字拼成。长度不同，唯一性不同。
+    <div class="card">
+      <div class="ctitle">③ 件号怎么拼</div>
+      <p class="hint" style="text-align:left;margin-top:2px">
+        一张标签 = 一件部品。本线在制品不只有保险杠，还有<b>裙边、下盖、饰条</b>。
+        <b>件号</b>是数据库里认这个件的唯一名字，由标签里的几段数字拼成。长度不同，唯一性不同。
       </p>
-      <div data-page-node-id="ItHu4sE5tYv51EWrrfLx4P" id="presetList"></div>
-      <div data-page-node-id="Fs9mrraiUl8e9xdZzSwykq" id="presetPreview"></div>
+      <div id="presetList"></div>
+      <div id="presetPreview"></div>
     </div>
 
-    <div data-page-node-id="0iOSe7PqWTdzmjVlPuAG1I" class="card">
-      <div data-page-node-id="TMx8aqLyfnTAZhDXbisOmS" class="ctitle"><!--pnid:cJlWFRYyu26lBmpnAogktV-->④ 涂色代码 ↔ 颜色</div>
-      <p data-page-node-id="w7K8Bmrk8kylzbPkJz8Wx5" class="hint" style="text-align:left; margin-top:2px"><!--pnid:Y3LDEYTY3xfwAHrHoOS3qw-->
-        标签里第 8 段是<b data-page-node-id="15JtJhJVJjP2OD0jpnE4kz"><!--pnid:8TiiS8eQeefMGTdZMnrknO-->涂色</b><!--pnid:ick9WVjVyiIAQeFt4iHiWq-->（位目 35–37，3 位数字代码），网页上显示的是<b data-page-node-id="Ex2XalWcJdUXoVgtFY5jYV"><!--pnid:Lx4fCHoNjZtXPTVzznV27m-->颜色代码</b><!--pnid:6ID9a3MIAU6YLTH70Ntvjk-->（只留代码，不带色名）。
-        已预置 <b data-page-node-id="P9AHza10CX9qAnBm9KqHUs"><!--pnid:hcOlSekuHroQLhPFgNvFAC-->001 → 089</b><!--pnid:iP3GbSLjpFKgO7wq6U76H0-->、<b data-page-node-id="hSFjLinuOqIXniahpyzdVk"><!--pnid:WNQSmoAW2DQ4dQRNDlmBBy-->003 → 209</b><!--pnid:us6f2WEBjyd9VA7kKX3cRs-->。
+    <div class="card">
+      <div class="ctitle">④ 涂色代码 ↔ 颜色</div>
+      <p class="hint" style="text-align:left;margin-top:2px">
+        标签里第 8 段是<b>涂色</b>（位目 35–37，3 位数字代码），网页上显示的是<b>颜色代码</b>（只留代码，不带色名）。
+        已预置 <b>001 → 089</b>、<b>003 → 209</b>。
         没填到的代码不猜，只让人手选，不影响录入。
       </p>
-      <textarea data-page-node-id="TH5QgGL0KQwwUBInRvRiWL" id="colorMapInput" placeholder="001=089&#10;003=209&#10;（其它颜色比例小，不必填，扫码后手选即可）" rows="4"></textarea>
-      <button data-page-node-id="mbALySCOzrSNhBVrslFepk" class="btn primary sm" id="btnColorMapSave"><!--pnid:y6IoWfpKGgluQJzUHzfz0c-->保存对照表</button>
+      <textarea id="colorMapInput" rows="4" placeholder="001=089&#10;003=209&#10;（其它颜色比例小，不必填，扫码后手选即可）"></textarea>
+      <button class="btn primary sm" id="btnColorMapSave">保存对照表</button>
     </div>
 
-    <div data-page-node-id="QsIdTQVClq1aNy5yAknkwf" class="card">
-      <div data-page-node-id="VzFQ0xiwF7RD8CItyrl1Rl" class="ctitle"><!--pnid:QqDN90oiU1A47TG2e5opYh-->⑤ 非标准码的兜底规则</div>
-      <details data-page-node-id="VH5EaXOP7vGsUIQMcYp9cF">
-        <summary data-page-node-id="GzaJCIb837O2X9D9YB8DfL" style="cursor:pointer; font-size:12.5px; color:#6B7480; margin-top:4px; line-height:1.65"><!--pnid:CN84DpXEB7i82Idq9FMwpB-->
-          现场标签就是标准 54 位码，<b data-page-node-id="SemaW9RXqJtiCgOkxIfFJY"><!--pnid:Wb6EYxQ31ZqhZcg0TkXdEW-->这一段不用管</b><!--pnid:cl4E7fs7caSJ1RTcoOCz4U-->。只有碰到别的格式的码时才需要（点开）
+    <div class="card">
+      <div class="ctitle">⑤ 非标准码的兜底规则</div>
+      <details>
+        <summary style="cursor:pointer;font-size:12.5px;color:#6B7480;margin-top:4px;line-height:1.65">
+          现场标签就是标准 54 位码，<b>这一段不用管</b>。只有碰到别的格式的码时才需要（点开）
         </summary>
-      <label data-page-node-id="5cNOVLqw8M0vS2H5oBn8HH" class="f" style="margin-top:10px"><!--pnid:QJSQsfQavB2goopftrxAlI-->从这个码的内容里，怎么取件号</label>
-      <select data-page-node-id="Bv4mzSanae0u6LTqtzB35C" id="ruleMode">
-        <option data-page-node-id="fSCpUFa8puRwy8BAjTVHQ2" value="auto"><!--pnid:4XBrSfklPUaEjwy5byKOfP-->自动（推荐）：挑最长的一段字母数字</option>
-        <option data-page-node-id="ewAnAqAtEwNDjkDP2Rowws" value="url"><!--pnid:Tbr4s05I0LghlcjlDWPwrT-->链接：取链接里的编号参数 / 末尾一段</option>
-        <option data-page-node-id="SsYAYTo55EMLBhOTkLX0gx" value="index"><!--pnid:95tZwqVH5GHr4r3KrxEfet-->固定位置：切开后取第几段</option>
-        <option data-page-node-id="msuJSsG1jL4XLZCkuuPgnA" value="whole"><!--pnid:Gdu4lajTewa82OKwSkABRc-->整段内容就是件号</option>
-        <option data-page-node-id="cWeHBfFOD0POFYobrgnTRa" value="regex"><!--pnid:n3n83Zs2sHFIFRW5PqYepE-->自定义正则（技术用）</option>
+      <label class="f" style="margin-top:10px">从这个码的内容里，怎么取件号</label>
+      <select id="ruleMode">
+        <option value="auto">自动（推荐）：挑最长的一段字母数字</option>
+        <option value="url">链接：取链接里的编号参数 / 末尾一段</option>
+        <option value="index">固定位置：切开后取第几段</option>
+        <option value="whole">整段内容就是件号</option>
+        <option value="regex">自定义正则（技术用）</option>
       </select>
 
-      <div data-page-node-id="bLLqjnoYtlU5pBryaEYZTG" class="hidden" id="ruleIndexWrap">
-        <div data-page-node-id="3LUOzCmGpdA8I8PWT8FnTg" class="grid2">
-          <div data-page-node-id="WJPh3DMWaISNvmeUwRCtqE">
-            <label data-page-node-id="DK7yvJK2aVtMY5uYqcA6wc" class="f"><!--pnid:BOzLQetr5NFjoQd1TBKSNt-->取第几段（从 1 开始）</label>
-            <input data-page-node-id="Ieh3CzPgbO8vao7o4YT6I7" autocomplete="off" id="ruleIndex" placeholder="1" type="text">
+      <div id="ruleIndexWrap" class="hidden">
+        <div class="grid2">
+          <div>
+            <label class="f">取第几段（从 1 开始）</label>
+            <input type="text" id="ruleIndex" placeholder="1" autocomplete="off" />
           </div>
-          <div data-page-node-id="fy0xO2pxkBkcTs3Bz1QCKy">
-            <label data-page-node-id="xDVLXh3W6pyZ67trbDmEOo" class="f"><!--pnid:vHub9R6rgY6qgNjgL5W2mr-->分隔符（留空用默认）</label>
-            <input data-page-node-id="c6231siOQHxKcsdWi5TkUz" autocomplete="off" id="ruleSep" placeholder="空格 竖线 斜杠 问号" type="text">
+          <div>
+            <label class="f">分隔符（留空用默认）</label>
+            <input type="text" id="ruleSep" placeholder="空格 竖线 斜杠 问号" autocomplete="off" />
           </div>
         </div>
       </div>
 
-      <div data-page-node-id="qhQtFYTSl1qrGsI3lAWp4U" class="hidden" id="ruleRegexWrap">
-        <label data-page-node-id="QgPGWEBsxOtly6XTVRW9CG" class="f"><!--pnid:94W2XJzD1quUdBRyHEeYkU-->正则表达式（第一个括号里的内容作为件号）</label>
-        <input data-page-node-id="Mmeb3qH1oi2rDa581jozPA" autocomplete="off" id="ruleRegex" placeholder="例如 K\d{10}" type="text">
+      <div id="ruleRegexWrap" class="hidden">
+        <label class="f">正则表达式（第一个括号里的内容作为件号）</label>
+        <input type="text" id="ruleRegex" placeholder="例如 K\d{10}" autocomplete="off" />
       </div>
 
-      <button data-page-node-id="SYDdNfiqhVik5L3sqGgFMd" class="btn primary sm" id="btnRuleSave"><!--pnid:UGbL0xRjQQ98390QDAXFFe-->保存规则</button>
-      <p data-page-node-id="ixlopzeKc4T7iTM2XDgtT6" class="hint"><!--pnid:wjhgr8ox4bKL5msySB17Fq-->规则只存在这台手机上，不影响数据库。<br data-page-node-id="lZS9HvIN03jnx3lmgQDkSd"><!--pnid:By0wPjAY5zgUdQV8x86kNT-->
+      <button class="btn primary sm" id="btnRuleSave">保存规则</button>
+      <p class="hint">规则只存在这台手机上，不影响数据库。<br>
         三台手机要各设一次；或者把规则告诉我，我直接写进页面，所有人统一。</p>
       </details>
     </div>
 
-    <div data-page-node-id="X4SjHzf4EaJMZacinuTk4J" class="card">
-      <div data-page-node-id="04wY1loZuvRtObUB072T7K" class="ctitle"><!--pnid:Cj0XFACgnAJREWwGUdK6wi-->⑥ 底部导航被系统栏压住？</div>
-      <p data-page-node-id="P7JZOMqiTKiURZZbDSCKWT" class="hint" style="text-align:left; margin-top:2px"><!--pnid:57D7UyC0dJ3JmW3T2AVhUY-->
-        有些工业手机的安卓系统栏（返回、桌面那几个键）是<b data-page-node-id="5NoVgr9CVNtxiPaJLyNy2I"><!--pnid:Wqskyec2IIVz21OrPKuJp8-->浮在网页上面</b><!--pnid:6353euzdNyzXTho6G4CBgF-->的，
+    <div class="card">
+      <div class="ctitle">⑥ 底部导航被系统栏压住？</div>
+      <p class="hint" style="text-align:left;margin-top:2px">
+        有些工业手机的安卓系统栏（返回、桌面那几个键）是<b>浮在网页上面</b>的，
         底下的「扫码 / 设置 / 记录」会被压住、点了误触。
-        这里把这一条往上抬一点 —— <b data-page-node-id="1gm4S3jUhTQdUAtnmOoZBi"><!--pnid:Lhpsri3EkDPXbXR35Fw353-->白底照旧铺到屏幕最底</b><!--pnid:wRZAdufqeLu8RLatHVkFfW-->，只把图标和文字抬起来，
+        这里把这一条往上抬一点 —— <b>白底照旧铺到屏幕最底</b>，只把图标和文字抬起来，
         系统栏落在留白上，不会盖住字。
       </p>
-      <div data-page-node-id="HRZPEUzm4QEKZPsqXk3t2F" class="seg" id="tabLiftPick">
-        <button data-page-node-id="pyvl1Zk2iBGguRin1EOO2I" class="pick" data-v="0" type="button"><!--pnid:RublzxCrcqGEId3azIQegT-->贴底 0</button>
-        <button data-page-node-id="Ofv2bd0JUM6pqNbXiPAigl" class="pick" data-v="24" type="button"><!--pnid:UflHyw42DnPCJ1KL14yIIC-->上移 24</button>
-        <button data-page-node-id="euFfK5LiI2qyMkyIGmZ8p9" class="pick" data-v="48" type="button"><!--pnid:3bL0lqBWI3mz7sTn9Q3vqs-->上移 48</button>
-        <button data-page-node-id="7oVWvr2RvKwNZiU3EtJBXl" class="pick" data-v="72" type="button"><!--pnid:mTwmN6gqTzkV3LCXvc2ycP-->上移 72</button>
+      <div class="seg" id="tabLiftPick">
+        <button class="pick" type="button" data-v="0">贴底 0</button>
+        <button class="pick" type="button" data-v="24">上移 24</button>
+        <button class="pick" type="button" data-v="48">上移 48</button>
+        <button class="pick" type="button" data-v="72">上移 72</button>
       </div>
-      <p data-page-node-id="1XhP9eoOQ9aamSS0l9owNU" class="hint" id="tabLiftNow" style="text-align:left; margin-top:9px"></p>
+      <p class="hint" id="tabLiftNow" style="text-align:left;margin-top:9px"></p>
     </div>
 
-    <div data-page-node-id="rRs3yryTmj1E5WVCwFO52r" class="card">
-      <div data-page-node-id="J0z1TxwZze49nefkKpmxc6" class="ctitle"><!--pnid:Zmb0ca2WyqOQZYtQqkPc85-->⑥ 生成测试码（一般用不到）</div>
-      <p data-page-node-id="sszgV0UgUq6voXV1TymtGj" class="hint" style="text-align:left; margin-top:2px"><!--pnid:otAtyeMral1uXlUBTCI8kx-->
+    <div class="card">
+      <div class="ctitle">⑥ 生成测试码（一般用不到）</div>
+      <p class="hint" style="text-align:left;margin-top:2px">
         现场标签已经印好了，这一块只在你手边没有实物、想造一张码来试流程时用。
       </p>
-      <textarea data-page-node-id="jUTqDXgzItjRwoXV6C0kHg" id="genInput" placeholder="SN-0001,1号工装" rows="3"></textarea>
-      <button data-page-node-id="EvrF7lVajcnu9jUmhUdOxU" class="btn ghost sm" id="btnGen"><!--pnid:RO9w5DaLNCzu76lGBYNdVp-->生成</button>
-      <button data-page-node-id="Zjv9Xz91e5jowSThvhwHVo" class="btn ghost sm" id="btnPrint"><!--pnid:ZVQosbgFI4wm1IN3tqV0mB-->打印</button>
-      <div data-page-node-id="bMZmqU9bymnrEOSn2YztWU" id="printCard">
-        <div data-page-node-id="f6QOrjgGXVtdcjpGOU5vah" id="genOut"></div>
+      <textarea id="genInput" rows="3" placeholder="SN-0001,1号工装"></textarea>
+      <button class="btn ghost sm" id="btnGen">生成</button>
+      <button class="btn ghost sm" id="btnPrint">打印</button>
+      <div id="printCard">
+        <div id="genOut"></div>
       </div>
     </div>
 
   </section>
 
-  <!--pnid:6MFt4WBdmIucOWPXnkI1Vi--><!-- ========== 列表 ========== -->
-  <section data-page-node-id="eNADtavLjksZcfUiRlok87" class="view" id="v-list">
-    <div data-page-node-id="7fmAjmY2Ksg6nMvOK07AZk" class="searchwrap">
-      <input data-page-node-id="SCa4tajGeiyMrog3QADeis" id="searchInput" placeholder="搜索编号或名称" type="text">
+  <!-- ========== 列表 ========== -->
+  <section class="view" id="v-list">
+    <div class="searchwrap">
+      <input type="text" id="searchInput" placeholder="搜索编号或名称" />
     </div>
-    <div data-page-node-id="VAU2KtMrhu0DIW6lvSACk1" id="listOut"></div>
-    <div data-page-node-id="zcVmIZGnzOW2WdGxs5eFRi" class="pending" id="pendingBar2">
-      <span data-page-node-id="CmgQdMKs6rcVWA5c1ULujH" id="pendingTxt2"><!--pnid:OzXikMf3JanipwtTzhoQFG-->有记录还没传上去</span>
-      <button data-page-node-id="slaztk8ewcnMkqsxGxjZcg" class="pb" id="btnPendingRetry2"><!--pnid:OxBfoXQp7GaUBPsy2KvSga-->立即补传</button>
+    <div id="listOut"></div>
+    <div class="pending" id="pendingBar2">
+      <span id="pendingTxt2">有记录还没传上去</span>
+      <button class="pb" id="btnPendingRetry2">立即补传</button>
     </div>
-    <div data-page-node-id="KEQAc1jxaK6QV319cdQSg5" class="card no-print" style="margin-top:4px">
-      <div data-page-node-id="bEBhqrPFxS87amyRlYm8fK" class="ctitle"><!--pnid:DHKLM9G3E5LFDidXa0mDJb-->导出与备份</div>
-      <button data-page-node-id="ruI4TxjpRftGDw75GCSOhT" class="btn accent sm" id="btnXlsx"><!--pnid:XRcEeKYkZuOyOwTyNKYjpt-->导出 Excel（.xlsx，推荐）</button>
-      <button data-page-node-id="NUvd35AA71BKjTWhKTHQeW" class="btn ghost sm" id="btnCsv"><!--pnid:xRUo3pxTBJVAXN4p0CrUNk-->导出 CSV（给其他系统导入）</button>
-      <button data-page-node-id="m5BxDXiM0KBNjaeUN6gSIi" class="btn ghost sm" id="btnExport"><!--pnid:BjtpRkkYd1cez5B7iNiGI9-->备份 JSON</button>
-      <button data-page-node-id="h3GcWiK9YoZX1wPldOdqei" class="btn ghost sm" id="btnImport"><!--pnid:evldBvdX2NoS4jdv3HzLZN-->恢复 JSON</button>
-      <button data-page-node-id="2S8Q5VAE601V6xft9KWN9O" class="btn ghost sm" id="btnDemo"><!--pnid:6nG4mVZh7syyCl4TmhOiyl-->灌入示例数据</button>
-      <p data-page-node-id="GciMPp1PvJ2k5QZZrtw9W1" class="hint"><!--pnid:ZfOUgiATeXh4WYzug76IFh-->.xlsx 的列宽、日期格式都已调好，首行冻结、带筛选，打开直接看。<br data-page-node-id="399Ha7oHr9X3yjnSld0pZw">
-        <b data-page-node-id="J9vC3oxpmNt7eTnpaoCv3G"><!--pnid:x8kAKtzwB55dK558wzecKA-->不良位置图会直接嵌进 Excel</b><!--pnid:5Xc6E1ZyHUtVMW1MrawMOC-->（带编号红点，行高自动撑开），不用再对照网页看。<br data-page-node-id="t6Kw5E2DfWs8ShdPpLMl9w"><!--pnid:UYW8F7mWWYiOIZ8MCUAbGV-->
-        CSV 没有列宽概念，Excel 打开时日期两列可能显示 <b data-page-node-id="1hVAK2vCWMx3ksxpYiCKLJ"><!--pnid:6pvttikzTA9BdOcS8TKSmg-->#########</b><!--pnid:nBDOdU7wOvWmlVP19j4WXh-->——那是列宽不够，不是乱码，双击列头右边界即可展开；CSV 也不带图片。<br data-page-node-id="HTkQAxNWFBqvGihoYiJMtu"><!--pnid:rvZpxu0llvvtRPFhrlOc6Z-->
+    <div class="card no-print" style="margin-top:4px">
+      <div class="ctitle">导出与备份</div>
+      <button class="btn accent sm" id="btnXlsx">导出 Excel（.xlsx，推荐）</button>
+      <button class="btn ghost sm" id="btnCsv">导出 CSV（给其他系统导入）</button>
+      <button class="btn ghost sm" id="btnExport">备份 JSON</button>
+      <button class="btn ghost sm" id="btnImport">恢复 JSON</button>
+      <button class="btn ghost sm" id="btnDemo">灌入示例数据</button>
+      <p class="hint">.xlsx 的列宽、日期格式都已调好，首行冻结、带筛选，打开直接看。<br>
+        <b>不良位置图会直接嵌进 Excel</b>（带编号红点，行高自动撑开），不用再对照网页看。<br>
+        CSV 没有列宽概念，Excel 打开时日期两列可能显示 <b>#########</b>——那是列宽不够，不是乱码，双击列头右边界即可展开；CSV 也不带图片。<br>
         记录实时存在云端，任何一台手机扫同一个码都能看到同一份数据。</p>
     </div>
-    <input data-page-node-id="imILa02xjIbhDaZQqY9egz" accept="application/json" class="hidden" id="importInput" type="file">
+    <input type="file" accept="application/json" id="importInput" class="hidden" />
   </section>
 
-  <!--pnid:y90FO0YCVDeG4iUcfpww7c--><!-- ========== 统计：小时别品质汇总 ========== -->
-  <section data-page-node-id="MJXpUgRqRQLTCqjIv71xND" class="view" id="v-stat">
+  <!-- ========== 统计：小时别品质汇总 ========== -->
+  <section class="view" id="v-stat">
 
-    <div data-page-node-id="ckxEx2o6UU0nURtWtzKfdu" class="card">
-      <div data-page-node-id="o2y8ap9i0m54iYiDoNYSLa" class="ctitle"><!--pnid:npoufVIykFytSE1QZrjpLr-->统计日期</div>
-      <div data-page-node-id="eiJWnpthTVFFOapvCmMUzM" class="sttop">
-        <input data-page-node-id="V5YYmsOfw9V03gDVBTrH6L" id="stDate" type="date">
-        <button data-page-node-id="aHmt1dnBZoig4JJZvNwMVE" class="btn ghost sm stktop" id="btnStToday"><!--pnid:BBgOytOHHyMlT6NN2rpSbB-->今天</button>
+    <div class="card">
+      <div class="ctitle">统计日期</div>
+      <div class="sttop">
+        <input type="date" id="stDate" />
+        <button class="btn ghost sm stktop" id="btnStToday">今天</button>
       </div>
-      <div data-page-node-id="rwzNVkL4TJabqPZlWDHXYx" class="stkpi" id="stKpi"></div>
-      <p data-page-node-id="vNsNSoPCH8mXGsRA8i8V8n" class="hint" id="stHint"></p>
+      <div class="stkpi" id="stKpi"></div>
+      <p class="hint" id="stHint"></p>
     </div>
 
-    <div data-page-node-id="NyfJPGJ8G2ovE5NQzZkcyI" class="card">
-      <div data-page-node-id="JHQtuqJyN83HCPE1uDMlVl" class="ctitle"><!--pnid:cYhihx1ucCNMZ58iwBWzUB-->按涂层面 × 手修方式</div>
-      <div data-page-node-id="rPSDVOb1VRjBTPQ9J4EwAZ" class="stwin" id="stWin"></div>
-      <div data-page-node-id="JcZIhTHA822TlkE62d9LbR" id="stMain"></div>
+    <div class="card">
+      <div class="ctitle">按涂层面 × 手修方式</div>
+      <div class="stwin" id="stWin"></div>
+      <div id="stMain"></div>
     </div>
 
-    <div data-page-node-id="hTzXRpjBVpTsTThvuh8bmH" class="card">
-      <div data-page-node-id="K7No35CqqxI1xmcyLMnfz4" class="ctitle"><!--pnid:4NJR5ArFz3sdGRqy4keYYg-->全时段汇总</div>
-      <div data-page-node-id="XtmXYJp4CrmXu2KKEnRZo5" id="stAll"></div>
-      <p data-page-node-id="Vw6tN12l2y4jjLfchOzMzt" class="hint"><!--pnid:C1Gnn0TxH1TavZSWBo8Nhq-->一行就是一个时段，抄看板时顺着往下写。<br data-page-node-id="4HDv5q76kzBEKOiMP24Tuc">
-        <b data-page-node-id="GjAAVyCNDs3gVA1wYoY4BN"><!--pnid:OtF3DfOGXlQPa6BcVWDKVQ-->线上 / 线下</b><!--pnid:au5rpfHSr8uVplYoNdn1Rl-->按「不良处」计（一件上有两处就记 2），
-        <b data-page-node-id="pw4nyzFwHlLfsanXBWaAZ6"><!--pnid:76WI4lVJkeQgYwOVAyC1w0-->再涂 / 报废</b><!--pnid:4cJY5vboQiHlTa8AcqdFRY-->按「件」计（一件判一次）。</p>
+    <div class="card">
+      <div class="ctitle">全时段汇总</div>
+      <div id="stAll"></div>
+      <p class="hint">一行就是一个时段，抄看板时顺着往下写。<br>
+        <b>线上 / 线下</b>按「不良处」计（一件上有两处就记 2），
+        <b>再涂 / 报废</b>按「件」计（一件判一次）。</p>
     </div>
 
-    <div data-page-node-id="pDNSghL3Z2gMVOd1v6BFaa" class="card no-print">
-      <div data-page-node-id="BSjU0CP8Ss2gndiBmKlIH7" class="ctitle"><!--pnid:bNxYGHdeEykCk5TsJfOqvW-->拿去用</div>
-      <button data-page-node-id="J0TynRa9bvN5TOmvkQXanw" class="btn accent sm" id="btnStatCopy"><!--pnid:HgOdfjb7yia8TkHgue4SVr-->复制当前时段（粘 Excel / 微信）</button>
-      <button data-page-node-id="HKRaoMH7PiiUyLWNHcVR8D" class="btn ghost sm" id="btnStatPrint"><!--pnid:TUDtMwEWawjWGgO0bOyiH5-->打印 / 存 PDF</button>
-      <p data-page-node-id="0Q3ANG3TnRQw6cM6Y2WvXl" class="hint"><!--pnid:4B4FpC9XZgyzRtvZ1bNK6z-->「复制」出来是制表符分隔，粘进 Excel 自动分列，贴到微信也是对齐的。</p>
+    <div class="card no-print">
+      <div class="ctitle">拿去用</div>
+      <button class="btn accent sm" id="btnStatCopy">复制当前时段（粘 Excel / 微信）</button>
+      <button class="btn ghost sm" id="btnStatPrint">打印 / 存 PDF</button>
+      <p class="hint">「复制」出来是制表符分隔，粘进 Excel 自动分列，贴到微信也是对齐的。</p>
     </div>
 
   </section>
 
 </main>
 
-<nav data-page-node-id="hcvs6CPuaAtbiXGO0B7MdU" class="tabbar">
-  <button data-page-node-id="Kw4ZGipeaI9UlM2zhXcxBP" class="tab active" data-v="scan"><span data-page-node-id="eDx42IHpKVa4nhGNRx51ah" class="ti"><!--pnid:dACfPs2UnBQOQfrpieBxXn-->▣</span><!--pnid:pzOvUq9PorJL1pCgXJl6QQ-->扫码</button>
-  <button data-page-node-id="7CBzjwH6LPnwCQf9kVCMnt" class="tab" data-v="list"><span data-page-node-id="gBNrrcOgpRWiElTLHEoRUT" class="ti"><!--pnid:Gj6VDn18hDOR5kAhf1YmUV-->≡</span><!--pnid:hAQvNZd7xcl4m9tDajHeXA-->记录</button>
-  <button data-page-node-id="vQKO5vVVQIAv19FUskTcSz" class="tab" data-v="stat"><span data-page-node-id="GWiuXtIU326AjpDzyIrydb" class="ti"><!--pnid:KSROah4bXyWepmRXlANxEq-->▤</span><!--pnid:TkERhJBiA4l29kSFMRkTU2-->统计</button>
-  <button data-page-node-id="YxeoVH3AlBbDJIejlZQCK5" class="tab" data-v="set"><span data-page-node-id="xipUfoCegNd2rMqtr8UraV" class="ti"><!--pnid:CVxdQX6NN4AQxFq7VruKXl-->⚙</span><!--pnid:YcDABbcy2kJaKgb1bmNgPW-->设置</button>
+<nav class="tabbar">
+  <button class="tab active" data-v="scan"><span class="ti">▣</span>扫码</button>
+  <button class="tab" data-v="list"><span class="ti">≡</span>记录</button>
+  <button class="tab" data-v="stat"><span class="ti">▤</span>统计</button>
+  <button class="tab" data-v="set"><span class="ti">⚙</span>设置</button>
 </nav>
 
-<div data-page-node-id="pIvdWTgQgFIwRWBZhN9OYl" id="toast"></div>
-<div data-page-node-id="LYZTKwB3y5k3rclwMXAmz1" class="lightbox" id="lightbox"></div>
+<div id="toast"></div>
+<div id="lightbox" class="lightbox"></div>
 
-<script data-page-node-id="KJPRgg2jyCfxrTCf2jhYOH" data-pnid-children="dCY2BHb0e1RndUDRBSTDcB">
+<script>
 /* 库加载兜底：一个库给一串候选地址，按顺序试，前一个失败就试下一个。
    顺序是 vendor/xxx.js → 根目录 xxx.js → CDN。
    中间那档是给「上传时把 vendor 里三个 js 传到了仓库根目录」这种情况兜底的，
@@ -722,10 +722,10 @@ function __alt(name, urls) {
   next();
 }
 </script>
-<script data-page-node-id="gT4fjHswSVV2MnGpa4wevu" onerror="__alt('html5-qrcode',['html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'])" src="vendor/html5-qrcode.min.js"></script>
-<script data-page-node-id="rwf3WylRzHoWkpSiiBKIjv" onerror="__alt('qrcode',['qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'])" src="vendor/qrcode.js"></script>
-<script data-page-node-id="PtiahL9b2SwCyLlhqNIMpO" onerror="__alt('supabase',['supabase.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'])" src="vendor/supabase.js"></script>
-<script data-page-node-id="6LQP7rM9oCyHD02bmNBBzm" data-pnid-children="FvGy11lrrU4Sv2PraQESAt">
+<script src="vendor/html5-qrcode.min.js" onerror="__alt('html5-qrcode',['html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'])"></script>
+<script src="vendor/qrcode.js" onerror="__alt('qrcode',['qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'])"></script>
+<script src="vendor/supabase.js" onerror="__alt('supabase',['supabase.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'])"></script>
+<script>
 /* =====================================================================
    ★★★ 云端配置 —— 只有这一段需要你填 ★★★
    url     ：Supabase 项目地址，形如 https://abcdefghijkl.supabase.co
@@ -747,7 +747,7 @@ var CLOUD = {
    每次改动本文件都要更新这个时间，页面上能直接看到。 */
 var BUILD = '2026-12-03 18:20';
 </script>
-<script data-page-node-id="weRVkUYglqEewfoF52OQZD" data-pnid-children="HeYYBBWDG1TRjdEh0k7UUw">
+<script>
 /* =====================================================================
    扫码记录本 —— 单文件 PWA 原型
    原理：二维码只存 ID → 扫码后拿 ID 到本地库查 → 有则查看、无则新建
