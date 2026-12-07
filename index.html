@@ -73,6 +73,7 @@ main{max-width:560px;margin:0 auto;padding:13px 13px 4px}
   box-shadow:0 1px 2px rgba(16,58,94,.06),0 10px 26px -18px rgba(16,58,94,.4);
 }
 .ctitle{font-size:13px;font-weight:700;color:var(--main);letter-spacing:.5px;margin-bottom:2px}
+.ctsub{font-weight:400;font-size:11.5px;color:var(--muted);letter-spacing:0;margin-left:8px}
 .ctitle::before{content:"";display:inline-block;width:3px;height:12px;background:var(--accent);border-radius:2px;margin-right:7px;vertical-align:-1px}
 .hint{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.6}
 .empty{font-size:13px;color:var(--muted);text-align:center;padding:16px 0}
@@ -405,6 +406,15 @@ textarea{resize:vertical;line-height:1.55}
 .stt.small tr.sum td,.stt.small tr.sum td:not(:first-child){font-size:14.5px}
 .stt tr.hl td{background:#FDF5EA!important}
 
+/* 看板表（物品 × 再涂/废品/手修）：时段那格竖着合并，跨时段画一条粗线分隔 */
+.stt.sti td{padding:6px 4px}
+.stt.sti td.itm{text-align:left;padding-left:9px;font-weight:600;font-size:13px;white-space:nowrap}
+.stt.sti td.wt{background:#EFF4F8;font-weight:700;color:var(--main);font-size:12px;
+  line-height:1.3;white-space:nowrap;vertical-align:middle;padding:4px 3px;letter-spacing:0}
+.stt.sti .wtop td{border-top:1.5px solid #C3D2DE}
+.stt.sti tbody tr:first-child td{border-top:1px solid #DCE4EA}
+.stt.sti tr.sum td.itm{text-align:left;padding-left:9px}
+
 /* ---------- toast ---------- */
 #toast{
   position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom) + var(--tablift,0px));transform:translate(-50%,12px);
@@ -424,9 +434,11 @@ textarea{resize:vertical;line-height:1.55}
   .view.active .card:not(#printCard){display:none}
   /* 统计页要整页打出来贴看板：所有卡片都留，只有时段按钮这种交互控件不要 */
   #v-stat.active .card{display:block!important}
+  #v-stat.active .card.no-print{display:none!important}
   #v-stat.active .stwin,
   #v-stat.active .stktop{display:none!important}
   #v-stat .stt th,#v-stat .stt td{border-color:#999}
+  #v-stat .stt.sti tr{page-break-inside:avoid}
 }
 </style>
 </head>
@@ -627,13 +639,28 @@ textarea{resize:vertical;line-height:1.55}
       <button class="pb" id="btnPendingRetry2">立即补传</button>
     </div>
     <div class="card no-print" style="margin-top:4px">
+      <div class="ctitle">按日导出<span class="ctsub">早班 7:30 ~ 次日 7:30 算一天</span></div>
+      <div class="sttop">
+        <input type="date" id="expDate" />
+        <button class="btn ghost sm stktop" id="btnExpPrev">前一天</button>
+        <button class="btn ghost sm stktop" id="btnExpNext">后一天</button>
+      </div>
+      <p class="hint" id="expHint" style="margin:8px 0 10px"></p>
+      <button class="btn accent sm" id="btnDayXlsx">导出这一天（Excel）</button>
+      <button class="btn ghost sm" id="btnDayCsv">导出这一天（CSV）</button>
+      <p class="hint">跨零点那条不会漏：<b>昨天 22:40</b> 和 <b>今天 01:20</b> 的记录，
+        只要在同一个班次里（7:30 换日），都归到<b>昨天</b>这一天。<br>
+        导出的是「这一件部品在这一天的全部记录」，不是只导不良品，方便你按日归档。</p>
+    </div>
+    <div class="card no-print" style="margin-top:4px">
       <div class="ctitle">导出与备份</div>
       <button class="btn accent sm" id="btnXlsx">导出 Excel（.xlsx，推荐）</button>
       <button class="btn ghost sm" id="btnCsv">导出 CSV（给其他系统导入）</button>
       <button class="btn ghost sm" id="btnExport">备份 JSON</button>
       <button class="btn ghost sm" id="btnImport">恢复 JSON</button>
       <button class="btn ghost sm" id="btnDemo">灌入示例数据</button>
-      <p class="hint">.xlsx 的列宽、日期格式都已调好，首行冻结、带筛选，打开直接看。<br>
+      <p class="hint">上面「导出 Excel」是<b>全部记录</b>；只想导某一天，用上面那张卡片选日期。<br>
+        .xlsx 的列宽、日期格式都已调好，首行冻结、带筛选，打开直接看。<br>
         <b>不良位置图会直接嵌进 Excel</b>（带编号红点，行高自动撑开），不用再对照网页看。<br>
         CSV 没有列宽概念，Excel 打开时日期两列可能显示 <b>#########</b>——那是列宽不够，不是乱码，双击列头右边界即可展开；CSV 也不带图片。<br>
         记录实时存在云端，任何一台手机扫同一个码都能看到同一份数据。</p>
@@ -645,7 +672,7 @@ textarea{resize:vertical;line-height:1.55}
   <section class="view" id="v-stat">
 
     <div class="card">
-      <div class="ctitle">统计日期</div>
+      <div class="ctitle">统计日期<span class="ctsub">早班 7:30 起算，到次日 7:30</span></div>
       <div class="sttop">
         <input type="date" id="stDate" />
         <button class="btn ghost sm stktop" id="btnStToday">今天</button>
@@ -661,18 +688,21 @@ textarea{resize:vertical;line-height:1.55}
     </div>
 
     <div class="card">
-      <div class="ctitle">全时段汇总</div>
+      <div class="ctitle">全时段汇总（抄看板用）<span class="ctsub">物品 × 再涂 / 废品 / 手修</span></div>
       <div id="stAll"></div>
-      <p class="hint">一行就是一个时段，抄看板时顺着往下写。<br>
-        <b>线上 / 线下</b>按「不良处」计（一件上有两处就记 2），
-        <b>再涂 / 报废</b>按「件」计（一件判一次）。</p>
+      <p class="hint">一行一个物品，三列都按<b>件</b>计（一件只算一次），
+        所以 <b>再涂数 + 废品数 + 手修数 = 当天不良件数</b>。<br>
+        赛那、汉兰达的保险杠不分前后杠、不分高低配，合成一行；
+        裙边按高配/低配分开。<br>
+        点哪个时段，上面那张涂层面明细就跟着切过去。时段按「下线时间」归格。</p>
     </div>
 
     <div class="card no-print">
       <div class="ctitle">拿去用</div>
       <button class="btn accent sm" id="btnStatCopy">复制当前时段（粘 Excel / 微信）</button>
       <button class="btn ghost sm" id="btnStatPrint">打印 / 存 PDF</button>
-      <p class="hint">「复制」出来是制表符分隔，粘进 Excel 自动分列，贴到微信也是对齐的。</p>
+      <p class="hint">「复制」出来是制表符分隔，粘进 Excel 自动分列，贴到微信也是对齐的。
+        打印只出表格，时段按钮和按钮块会自动隐藏。</p>
     </div>
 
   </section>
@@ -745,7 +775,7 @@ var CLOUD = {
 
 /* 页面版本 —— 用来分辨手机上打开的到底是哪一份文件。
    每次改动本文件都要更新这个时间，页面上能直接看到。 */
-var BUILD = '2026-12-03 18:20';
+var BUILD = '2026-12-07 11:30';
 </script>
 <script>
 /* =====================================================================
@@ -808,7 +838,10 @@ const MACHINES = ['机台1', '机台2', '机台3', '机台4'];
    十个人以外的人照样可以在下面的输入框里手打。 */
 const RECORDERS = [
   '陈春国', '关毅', '陈一昭', '陈嘉宝', '冯智颖',
-  '田柯', '陈善彦', '吴泽彬', '黄嘉燨', '陈志超'
+  '田柯', '陈善彦', '吴泽彬', '黄嘉燨', '陈志超',
+  /* 2026-12-07：补 7 人（现场新增/漏登记的名字），共 17 个常用键。
+     名单外的人照样可以在输入框里手打，不会因为不在名单里录不进。 */
+  '岱如军', '关敦旺', '谢燕聪', '雷雄', '廖文强', '莫小村', '徐凯峰'
 ];
 
 /* 86 = 赛那下盖 / 饰条，需要人再选一层：到底是下盖还是饰条 */
@@ -3083,6 +3116,10 @@ function renderList(kw) {
      · 再涂 / 报废 是件级判定（一件只判一次），单独成数，不进交叉表；
      · 缩孔 / 流挂 / 橘皮 / 针孔 / 油污 / 其他 这几类不追问涂层面，
        归到「无法判断」行，免得这些不良在表里凭空消失。 */
+/* 2026-12-07：补齐晚班后半段。原 8 格只到 16:15，中班/晚班从 17:15 起
+   一直干到次日 02:00，所以后面 8 格跨零点。
+   跨零点的写法照自然习惯写（23:00-00:00、00:10-01:00），
+   下面 STAT_BOUNDS 会自动把「凌晨那几格」算到前一天的工作日里。 */
 const STAT_WINDOWS = [
   ['07:30', '08:30'],
   ['08:30', '09:30'],
@@ -3091,10 +3128,41 @@ const STAT_WINDOWS = [
   ['12:15', '13:15'],
   ['13:15', '14:15'],
   ['14:15', '15:15'],
-  ['15:15', '16:15']
+  ['15:15', '16:15'],
+  ['17:15', '18:15'],
+  ['18:15', '19:15'],
+  ['19:25', '20:15'],
+  ['20:15', '21:15'],
+  ['22:00', '23:00'],
+  ['23:00', '00:00'],
+  ['00:10', '01:00'],
+  ['01:00', '02:00']
 ];
 const hm2min = function (s) { const a = String(s).split(':'); return (+a[0]) * 60 + (+a[1]); };
-const STAT_BOUNDS = STAT_WINDOWS.map(function (w) { return [hm2min(w[0]), hm2min(w[1])]; });
+
+/* ---------- 「一天」的边界：早班 07:30 起算，到次日 07:30 ----------
+   现场有早/晚班，跨零点的那几小时不能算到新的自然日里去，
+   否则 00:30 记的一条会被算成「今天的早班」，统计和按日导出都会错。
+   所以统计页的日期、按日导出的日期，指的都是「这个工作日」的起始日。 */
+const DAY_START_MIN = 450;              /* 07:30 = 450 分 */
+
+/* 自然日 00:xx 的分钟数 → 工作日内相对分钟（07:30=450，次日 01:00=1500） */
+function relMin(mn) { return mn >= DAY_START_MIN ? mn : mn + 1440; }
+
+/* 给定自然日 + 分钟，倒推它属于哪个工作日 */
+function dayKeyOf(dateKey, mn) {
+  if (mn >= DAY_START_MIN) return dateKey;
+  const d = new Date(String(dateKey) + 'T12:00:00');
+  d.setDate(d.getDate() - 1);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+const STAT_BOUNDS = STAT_WINDOWS.map(function (w) {
+  const a = relMin(hm2min(w[0]));
+  let b = relMin(hm2min(w[1]));
+  if (b <= a) b += 1440;                /* 23:00-00:00 这种，末端补一天 */
+  return [a, b];
+});
 
 let stState = { date: '', win: -1 };   /* win = -1 表示「全天」 */
 
@@ -3118,11 +3186,43 @@ function recMinutes(r) {
   const d = new Date(r.ts || 0);
   return d.getHours() * 60 + d.getMinutes();
 }
+/* 这条记录属于哪个工作日（07:30 换日） */
+function recWorkday(r) { return dayKeyOf(recDateKey(r), recMinutes(r)); }
+/* 当前处于哪个工作日 */
+function todayWorkday() {
+  const d = new Date();
+  return dayKeyOf(todayKey(), d.getHours() * 60 + d.getMinutes());
+}
+
+/* ---------- 看板用的「物品」分类 ----------
+   看板上就这 6 行，一行一件物品。两条规则来自现场：
+     · 赛那保险杠 = 赛那前杠 + 赛那后杠（低配/高配都并进来，看板不分开记）；
+       汉兰达同理。
+     · 裙边按高配/低配分开，因为这是两套模具、两条定额。
+   匹配不上的（历史数据的「裙边」、手输的怪名字）落到「其他」行，
+   只有确实存在「其他」时才多出这一行 —— 不让它凭空吃数，也不让它把表撑长。 */
+const STAT_ITEMS = [
+  { n: '赛那保险杠',   hit: function (s) { return /赛那|塞那|賽那/.test(s) && /杠/.test(s) && !/裙边/.test(s); } },
+  { n: '汉兰达保险杠', hit: function (s) { return /汉兰达|漢蘭達/.test(s) && /杠/.test(s) && !/裙边/.test(s); } },
+  { n: '高配裙边',     hit: function (s) { return /裙边/.test(s) && /高配/.test(s); } },
+  { n: '低配裙边',     hit: function (s) { return /裙边/.test(s) && /低配/.test(s); } },
+  { n: '下盖',         hit: function (s) { return /下盖/.test(s); } },
+  { n: '饰条',         hit: function (s) { return /饰条/.test(s); } }
+];
+const STAT_ITEM_OTHER = '其他';
+function stItemOf(model) {
+  const s = String(model || '');
+  for (let i = 0; i < STAT_ITEMS.length; i++) if (STAT_ITEMS[i].hit(s)) return STAT_ITEMS[i].n;
+  return STAT_ITEM_OTHER;
+}
 
 function stNewBucket() {
   const cell = {};
   LAYERS.forEach(function (l) { cell[l] = { '线上': 0, '线下': 0 }; });
-  return { cell: cell, ret: 0, scrap: 0, marks: 0, rows: 0, other: 0 };
+  const item = {};
+  STAT_ITEMS.forEach(function (x) { item[x.n] = { ret: 0, scrap: 0, fix: 0 }; });
+  item[STAT_ITEM_OTHER] = { ret: 0, scrap: 0, fix: 0 };
+  return { cell: cell, item: item, ret: 0, scrap: 0, marks: 0, rows: 0, other: 0 };
 }
 function stAdd(b, r) {
   const f = r.fields || {};
@@ -3130,23 +3230,25 @@ function stAdd(b, r) {
   b.rows++;
   b.marks += marks.length;
   const rp = String(f.repair || '');
-  if (rp === '再涂') { b.ret++; return; }
-  if (rp === '报废') { b.scrap++; return; }
+  const it = b.item[stItemOf(f.model)];
+  if (rp === '再涂') { b.ret++; it.ret++; return; }
+  if (rp === '报废') { b.scrap++; it.scrap++; return; }
   if (rp !== '线上' && rp !== '线下') { b.other++; return; }
+  it.fix++;                    /* 手修数按「件」计：一件上修两处也只算 1 件 */
   marks.forEach(function (p) {
     let l = p && p.layer;
     if (LAYERS.indexOf(l) < 0) l = '无法判断';
     b.cell[l][rp]++;
   });
 }
-function stCalc(dateStr) {
+function stCalc(dayKey) {
   const per = STAT_WINDOWS.map(stNewBucket);
   const all = stNewBucket();
   Object.keys(db.items).forEach(function (k) {
     (db.items[k].records || []).forEach(function (r) {
-      if (recDateKey(r) !== dateStr) return;
+      if (recWorkday(r) !== dayKey) return;
       stAdd(all, r);
-      const mn = recMinutes(r);
+      const mn = relMin(recMinutes(r));
       for (let i = 0; i < STAT_BOUNDS.length; i++) {
         if (mn >= STAT_BOUNDS[i][0] && mn < STAT_BOUNDS[i][1]) { stAdd(per[i], r); break; }
       }
@@ -3165,11 +3267,12 @@ function stLabel() {
 
 /* 进页面时默认选「最近一个已经结束的时段」——
    8:40 打开就是 7:30-8:30，正好是这一刻要报上去的那个格子；
-   还没到第一个时段结束、或者在看往前的日期，就退回「全天」。 */
+   还没到第一个时段结束、或者在看往前的日期，就退回「全天」。
+   跨零点后（00:30）用工作日相对分钟算，选中的是「昨天 23:00-00:00」这类。 */
 function stAutoWin() {
-  if (stState.date !== todayKey()) return -1;
+  if (stState.date !== todayWorkday()) return -1;
   const d = new Date();
-  const mn = d.getHours() * 60 + d.getMinutes();
+  const mn = relMin(d.getHours() * 60 + d.getMinutes());
   let pick = -1;
   for (let i = 0; i < STAT_BOUNDS.length; i++) { if (mn >= STAT_BOUNDS[i][1]) pick = i; }
   return pick;
@@ -3202,27 +3305,57 @@ function stKpiHTML(b) {
     + one('warn', '报废（件）', b.scrap);
 }
 
-function stAllTable(calc) {
-  let h = '<table class="stt small"><thead><tr><th>时段</th><th>线上</th><th>线下</th><th>再涂</th><th>报废</th></tr></thead><tbody>';
+/* ---------- 看板格式：物品 × 再涂 / 废品 / 手修 ----------
+   2026-12-07 按现场看板改版：原先是「时段 × 线上/线下/再涂/报废」，
+   看板实际是「物品纵向 6 行、再涂数/废品数/手修数 3 列」，抄起来对不上行。
+   三列都按「件」计，一件只算一次 —— 所以 再涂 + 废品 + 手修 = 当天不良件数，
+   三个数字相加能和看板底下的合计对上。
+   「处」的口径留给上面那张 分类 × 线上/线下 的表，两个角度不冲突。 */
+function stItemRowHTML(name, d, tag) {
+  const nz = function (v) { return v ? ' class="n"' : ''; };
+  return '<td class="itm"' + (tag || '') + '>' + esc(name) + '</td>'
+    + '<td' + nz(d.ret) + '>' + d.ret + '</td>'
+    + '<td' + nz(d.scrap) + '>' + d.scrap + '</td>'
+    + '<td' + nz(d.fix) + '>' + d.fix + '</td>';
+}
+function stItemNames(calc) {
+  const names = STAT_ITEMS.map(function (x) { return x.n; });
+  const o = calc.all.item[STAT_ITEM_OTHER];
+  if (o.ret || o.scrap || o.fix) names.push(STAT_ITEM_OTHER);
+  return names;
+}
+function stItemTableAll(calc) {
+  const names = stItemNames(calc);
+  const span = names.length;
+  let h = '<table class="stt small sti"><thead><tr>'
+    + '<th>时段</th><th>物品</th><th>再涂数</th><th>废品数</th><th>手修数</th>'
+    + '</tr></thead><tbody>';
   STAT_WINDOWS.forEach(function (w, i) {
-    const b = calc.per[i], s = stSum(b);
-    const nz = function (v) { return v ? ' class="n"' : ''; };
-    h += '<tr data-w="' + i + '"' + (i === stState.win ? ' class="hl"' : '') + '>'
-      + '<td>' + w[0] + '-' + w[1] + '</td>'
-      + '<td' + nz(s.on) + '>' + s.on + '</td>'
-      + '<td' + nz(s.off) + '>' + s.off + '</td>'
-      + '<td' + nz(b.ret) + '>' + b.ret + '</td>'
-      + '<td' + nz(b.scrap) + '>' + b.scrap + '</td></tr>';
+    const b = calc.per[i];
+    const hl = (i === stState.win) ? ' hl' : '';
+    names.forEach(function (n, j) {
+      h += '<tr data-w="' + i + '" class="' + (j === 0 ? 'wtop' : '') + hl + '">';
+      if (j === 0) {
+        h += '<td rowspan="' + span + '" class="wt">' + w[0] + '<br>' + w[1] + '</td>';
+      }
+      h += stItemRowHTML(n, b.item[n] || { ret: 0, scrap: 0, fix: 0 });
+      h += '</tr>';
+    });
   });
-  const sa = stSum(calc.all);
-  h += '<tr class="sum"><td>合计</td><td>' + sa.on + '</td><td>' + sa.off + '</td>'
-    + '<td>' + calc.all.ret + '</td><td>' + calc.all.scrap + '</td></tr>';
+  /* 合计：一天下来每种物品累计，抄月度/班后报表用 */
+  const t = { ret: 0, scrap: 0, fix: 0 };
+  names.forEach(function (n) {
+    const d = calc.all.item[n] || { ret: 0, scrap: 0, fix: 0 };
+    t.ret += d.ret; t.scrap += d.scrap; t.fix += d.fix;
+  });
+  h += '<tr class="sum"><td colspan="2" class="itm">合计</td>'
+    + '<td>' + t.ret + '</td><td>' + t.scrap + '</td><td>' + t.fix + '</td></tr>';
   h += '</tbody></table>';
   return h;
 }
 
-function renderStat() {
-  if (!stState.date) stState.date = todayKey();
+function renderStat(scrollToWin) {
+  if (!stState.date) stState.date = todayWorkday();
   const dt = $('stDate');
   if (dt && dt.value !== stState.date) dt.value = stState.date;
 
@@ -3238,35 +3371,53 @@ function renderStat() {
   });
   $('stWin').innerHTML = chips;
   $('stWin').querySelectorAll('button').forEach(function (x) {
-    x.onclick = function () { stState.win = +x.dataset.w; renderStat(); };
+    x.onclick = function () { stState.win = +x.dataset.w; renderStat(true); };
   });
 
   $('stMain').innerHTML = '<div class="stsub">' + esc(stLabel()) + '　单位：处</div>' + stTable(b);
-  $('stAll').innerHTML = stAllTable(calc);
+  $('stAll').innerHTML = stItemTableAll(calc);
   /* 全时段表点哪一行就切到哪个时段 —— 比在上面那排小按钮里找快 */
   $('stAll').querySelectorAll('tr[data-w]').forEach(function (tr) {
     tr.onclick = function () { stState.win = +tr.dataset.w; renderStat(); };
   });
 
   const sa = stSum(calc.all);
-  let hint = stState.date + ' 共 ' + calc.all.rows + ' 条记录、' + calc.all.marks + ' 处不良；'
+  let hint = stState.date + ' 这个工作日（' + stState.date + ' 07:30 ~ 次日 07:30）共 '
+    + calc.all.rows + ' 条记录、' + calc.all.marks + ' 处不良；'
     + '线上 ' + sa.on + ' 处、线下 ' + sa.off + ' 处；再涂 ' + calc.all.ret + ' 件、报废 ' + calc.all.scrap + ' 件。';
   if (calc.all.other) hint += ' 另有 ' + calc.all.other + ' 条没填手修方式，未计入。';
-  if (!calc.all.rows) hint = stState.date + ' 这一天还没有记录。换日期或先在「扫码」页录入。';
+  if (!calc.all.rows) hint = stState.date + ' 这个工作日还没有记录（含次日 00:00-07:30）。换日期或先在「扫码」页录入。';
   $('stHint').textContent = hint;
+
+  /* 16 个时段排下来很长，点上面那排按钮时把对应那块滚到屏幕中间，
+     否则要自己往下找很久 */
+  if (scrollToWin && stState.win >= 0) {
+    const tr = $('stAll').querySelector('tr[data-w="' + stState.win + '"]');
+    if (tr && tr.scrollIntoView) {
+      try { tr.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { tr.scrollIntoView(); }
+    }
+  }
 }
 
-/* 复制成制表符分隔，粘 Excel 直接分列、粘微信是对齐的 */
+/* 复制成制表符分隔，粘 Excel 直接分列、粘微信是对齐的。
+   先给看板那块（物品 × 再涂/废品/手修），再给涂层面明细，两段之间空一行。 */
 function stText() {
   const calc = stCalc(stState.date);
   const b = stState.win < 0 ? calc.all : calc.per[stState.win];
   const s = stSum(b);
   const lines = [stState.date + '　' + stLabel()];
-  lines.push(['分类', '线上', '线下'].join('\t'));
+  lines.push(['物品', '再涂数', '废品数', '手修数'].join('\t'));
+  let tr = 0, ts = 0, tf = 0;
+  stItemNames(calc).forEach(function (n) {
+    const d = b.item[n] || { ret: 0, scrap: 0, fix: 0 };
+    tr += d.ret; ts += d.scrap; tf += d.fix;
+    lines.push([n, d.ret, d.scrap, d.fix].join('\t'));
+  });
+  lines.push(['合计', tr, ts, tf].join('\t'));
+  lines.push('');
+  lines.push(['涂层面', '线上(处)', '线下(处)'].join('\t'));
   LAYERS.forEach(function (l) { lines.push([l, b.cell[l]['线上'], b.cell[l]['线下']].join('\t')); });
   lines.push(['累计', s.on, s.off].join('\t'));
-  lines.push(['再涂(件)', b.ret].join('\t'));
-  lines.push(['报废(件)', b.scrap].join('\t'));
   return lines.join('\n');
 }
 function copyPlain(t) {
@@ -3370,12 +3521,14 @@ function doGen() {
 /* ---------------- 备份 ---------------- */
 /* 导出用的列定义（表头 / 列宽 一一对应，改这里就够）
    2026-11-19：去掉「件号」「件名」两列 —— 详情页已经不显示了，表里也不用带；
-   新增「手修」「涂层面」。图片列的位置不再写死，按表头算（IMG_COL）。 */
+   新增「手修」「涂层面」。图片列的位置不再写死，按表头算（IMG_COL）。
+   2026-12-07：末列加「TL确认」—— 一天签一次名就够，不是一个记录签一次，
+   所以这一列在 Each 行都是空的，导出时纵向合并成一格，给 TL 手写签名。 */
 const EXPORT_COLS = [
   ['部品/车型', 16], ['下线日期', 13], ['下线时间', 11], ['班次', 7],
   ['机台', 9], ['手修', 8], ['颜色', 10], ['治具No', 9],
   ['不良品质问题', 26], ['涂层面', 12], ['不良位置图', 30],
-  ['补充说明', 20], ['记录人', 10], ['录入时间', 18]
+  ['补充说明', 20], ['记录人', 10], ['录入时间', 18], ['TL确认', 14]
 ];
 const IMG_COL = EXPORT_COLS.findIndex(c => c[0] === '不良位置图') + 1;   /* 1 起算 */
 /* 列宽 30 个字符 ≈ 215px，图按 208px 宽画，正好装在自己的格子里，
@@ -3396,11 +3549,13 @@ function layerText(marks) {
 
 /* 把库里的数据摊平成二维数组，CSV 和 xlsx 共用。
    「不良位置图」那一格不是文本，而是 {img:'snarear', marks:[...]}（没有标注就是 null），
-   导出 xlsx 时据此画图；导出 CSV 时降级成「赛那后杠 2 处」文字。 */
-function exportRows() {
+   导出 xlsx 时据此画图；导出 CSV 时降级成「赛那后杠 2 处」文字。
+   dayKey 给了就只取那个工作日（07:30~次日07:30）的记录，不给就是全部。 */
+function exportRows(dayKey) {
   const out = [];
   Object.values(db.items).forEach(it => {
     (it.records || []).forEach(r => {
+      if (dayKey && recWorkday(r) !== dayKey) return;
       const f = r.fields || {};
       const marks = Array.isArray(f.marks) ? f.marks : [];
       const key = markKeyOf(f);
@@ -3418,9 +3573,21 @@ function exportRows() {
         marks.length && IMG_MAP[key] ? { img: key, marks: marks } : null,
         r.note || '',
         r.by || '',
-        fmt(r.ts)
+        fmt(r.ts),
+        ''                                  /* TL确认：纵向合并的那一格，逐行留空 */
       ]);
     });
+  });
+  /* 按「下线日期 + 下线时间」排一遍 —— 一天的表顺着班次读才对得上，
+     原先按部品分组，现场对着看板核数要来回翻。没填时间的排最后。 */
+  const k = function (row) {
+    const d = String(row[1] || '');
+    const t = String(row[2] || '');
+    return [d ? d : '9999-99-99', t ? t : '99:99'];
+  };
+  out.sort(function (a, b) {
+    const ka = k(a), kb = k(b);
+    return ka[0] === kb[0] ? (ka[1] < kb[1] ? -1 : ka[1] > kb[1] ? 1 : 0) : (ka[0] < kb[0] ? -1 : 1);
   });
   return out;
 }
@@ -3673,11 +3840,14 @@ function buildXlsx(head, widths, rows, sheetName, imgPics) {
     + '<bottom style="thin"><color rgb="FFD0D7DE"/></bottom><diagonal/></border>'
     + '</borders>'
     + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-    + '<cellXfs count="2">'
+    + '<cellXfs count="3">'
     + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">'
     + '<alignment vertical="center"/></xf>'
     + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'
     + '<alignment horizontal="center" vertical="center"/></xf>'
+    /* 3 号：TL 签名格 —— 浅底、上下居中左右居中，合并后手写签名正好落在中间 */
+    + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1">'
+    + '<alignment horizontal="center" vertical="center" wrapText="1"/></xf>'
     + '</cellXfs>'
     + '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
     + '</styleSheet>';
@@ -3718,6 +3888,8 @@ function buildXlsx(head, widths, rows, sheetName, imgPics) {
       body += '<c r="' + colName(k + 1) + rn + '" s="0" t="inlineStr"><is><t xml:space="preserve">'
         + xmlEsc(v) + '</t></is></c>';
     });
+    /* TL确认：只在第一行放一个空格子，下面用 mergeCells 拉通整列 */
+    if (r === 0 && rows.length) body += '<c r="' + colName(NC) + '2" s="2"/>';
     body += '</row>';
   });
   body += '</sheetData>';
@@ -3798,7 +3970,11 @@ function buildXlsx(head, widths, rows, sheetName, imgPics) {
     + '</sheetView></sheetViews>'
     + '<sheetFormatPr defaultRowHeight="20"/>'
     + cols + body
-    + '<autoFilter ref="A1:' + lastCell + '"/>'
+    /* 筛选箭头不给 TL 列（那一列是合并的签名格，带下拉很难看） */
+    + '<autoFilter ref="A1:' + colName(Math.max(1, NC - 1)) + lastRow + '"/>'
+    + (rows.length
+        ? '<mergeCells count="1"><mergeCell ref="' + colName(NC) + '2:' + colName(NC) + lastRow + '"/></mergeCells>'
+        : '')
     + (pics.length ? '<drawing r:id="rId1"/>' : '')
     + '</worksheet>';
 
@@ -3852,10 +4028,12 @@ function buildXlsx(head, widths, rows, sheetName, imgPics) {
 }
 
 /* 导出 .xlsx —— 列宽、日期宽度都预设好，Excel 打开不会再出现 #########
-   不良位置图会真正嵌进表格（不是超链接、不是文字），行高原位撑开。 */
-async function exportXlsx() {
-  const rows = exportRows();
-  if (!rows.length) { toast('还没有记录可导出'); return; }
+   不良位置图会真正嵌进表格（不是超链接、不是文字），行高原位撑开。
+   dayKey 有值就只导那个工作日（记录页「按日导出」用）。 */
+async function exportXlsx(dayKey) {
+  if (dayKey && typeof dayKey !== 'string') dayKey = '';   /* onclick 传进来的是事件对象，剔掉 */
+  const rows = exportRows(dayKey || '');
+  if (!rows.length) { toast(dayKey ? dayKey + ' 这一天没有记录' : '还没有记录可导出'); return; }
 
   /* 先把带标注的行挑出来，一次性把图都画成 PNG */
   const todo = [];
@@ -3891,7 +4069,7 @@ async function exportXlsx() {
     buf = buildXlsx(EXPORT_COLS.map(c => c[0]), EXPORT_COLS.map(c => c[1]), rows, '生产记录', pics);
   } catch (e) {
     toast('生成 Excel 失败，改用 CSV');
-    exportCsv();
+    exportCsv(dayKey || '');
     return;
   }
 
@@ -3900,7 +4078,7 @@ async function exportXlsx() {
   const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = '部品生产记录-' + stamp + '.xlsx';
+  a.download = '部品生产记录-' + (dayKey || stamp) + '.xlsx';
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   toast('已导出 ' + rows.length + ' 条到 Excel'
@@ -3909,11 +4087,12 @@ async function exportXlsx() {
 }
 
 /* 导出 CSV（给别的系统导入用；Excel 直接开会有 ######### ，属正常） */
-function exportCsv() {
+function exportCsv(dayKey) {
+  if (dayKey && typeof dayKey !== 'string') dayKey = '';
   const head = EXPORT_COLS.map(c => c[0]);
-  const rows = [head].concat(exportRows());
+  const rows = [head].concat(exportRows(dayKey || ''));
 
-  if (rows.length === 1) { toast('还没有记录可导出'); return; }
+  if (rows.length === 1) { toast(dayKey ? dayKey + ' 这一天没有记录' : '还没有记录可导出'); return; }
 
   // 单元格转义：包引号、内部引号翻倍；图片格降级成文字
   const esc2 = v => {
@@ -3924,7 +4103,7 @@ function exportCsv() {
   // 加 BOM，Excel 打开中文不乱码
   const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
   const d = new Date();
-  const name = '部品生产记录-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.csv';
+  const name = '部品生产记录-' + (dayKey || (d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()))) + '.csv';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -4044,7 +4223,7 @@ document.querySelectorAll('.tab').forEach(b => {
     stopScan();
     diagMode = false;
     go(b.dataset.v);
-    if (b.dataset.v === 'list') renderList($('searchInput').value);
+    if (b.dataset.v === 'list') { renderList($('searchInput').value); expSync(); }
     if (b.dataset.v === 'stat') { stState.win = stAutoWin(); renderStat(); }
     if (b.dataset.v === 'set') { fillRuleUI(); fillQrUI(); }
   };
@@ -4052,15 +4231,15 @@ document.querySelectorAll('.tab').forEach(b => {
 
 /* ---- 统计页事件 ---- */
 $('stDate').addEventListener('change', function () {
-  stState.date = this.value || todayKey();
+  stState.date = this.value || todayWorkday();
   stState.win = -1;
   renderStat();
 });
 $('btnStToday').onclick = function () {
-  stState.date = todayKey();
+  stState.date = todayWorkday();
   stState.win = -1;
   renderStat();
-  toast('已切回今天');
+  toast('已切回本班工作日');
 };
 $('btnStatCopy').onclick = function () { copyPlain(stText()); };
 $('btnStatPrint').onclick = function () { window.print(); };
@@ -4356,8 +4535,41 @@ document.addEventListener('keydown', (e) => {
 
 $('searchInput').addEventListener('input', e => renderList(e.target.value));
 
-$('btnXlsx').onclick = exportXlsx;
-$('btnCsv').onclick = exportCsv;
+/* ---- 按日导出：7:30 换日，昨天 22:40 和今天 01:20 归同一天 ---- */
+let expDay = '';
+function shiftDayKey(k, n) {
+  const d = new Date(String(k || todayWorkday()) + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function expRangeText(k) {
+  return k + ' 07:30 ~ ' + shiftDayKey(k, 1) + ' 07:30';
+}
+function expSync() {
+  if (!expDay) expDay = todayWorkday();
+  const el = $('expDate');
+  if (el && el.value !== expDay) el.value = expDay;
+  const rows = exportRows(expDay);
+  let a = 0, b = 0, c = 0, d = 0;
+  rows.forEach(function (r) {
+    const v = r[5];
+    if (v === '线上') a++;
+    else if (v === '线下') b++;
+    else if (v === '再涂') c++;
+    else if (v === '报废') d++;
+  });
+  $('expHint').textContent = expRangeText(expDay) + '：共 ' + rows.length + ' 条'
+    + '（线上 ' + a + ' / 线下 ' + b + ' / 再涂 ' + c + ' / 报废 ' + d + '）'
+    + (rows.length ? '' : '　—　这一天没有记录');
+}
+$('expDate').addEventListener('change', function () { expDay = this.value || todayWorkday(); expSync(); });
+$('btnExpPrev').onclick = function () { expDay = shiftDayKey(expDay, -1); expSync(); };
+$('btnExpNext').onclick = function () { expDay = shiftDayKey(expDay, 1); expSync(); };
+$('btnDayXlsx').onclick = function () { exportXlsx(expDay); };
+$('btnDayCsv').onclick = function () { exportCsv(expDay); };
+
+$('btnXlsx').onclick = function () { exportXlsx(''); };
+$('btnCsv').onclick = function () { exportCsv(''); };
 $('btnExport').onclick = exportJson;
 $('btnImport').onclick = () => $('importInput').click();
 $('importInput').addEventListener('change', e => {
@@ -4478,6 +4690,7 @@ initTabLift();       /* 底部导航条：系统栏压住时抬起来 */
 fillRuleUI();
 fillQrUI();
 renderList('');
+expSync();           /* 按日导出的日期默认落在「本班工作日」 */
 go('scan');
 updatePendingUI();
 
